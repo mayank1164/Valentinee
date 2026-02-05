@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Will You Be My Valentine? ❤️</title>
+
+<style>
+:root {
+  --pink:#ff6fae;
+  --rose:#ff3d81;
+  --soft:#ffd1e6;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,var(--soft),#fff);
+  font-family:'Segoe UI',sans-serif;
+  overflow:hidden;
+}
+
+.card{
+  background:rgba(255,255,255,.9);
+  border-radius:24px;
+  padding:26px;
+  width:min(92vw,420px);
+  text-align:center;
+  box-shadow:0 20px 40px rgba(255,61,129,.25);
+}
+
+h1{color:var(--rose);margin:0}
+.subtitle{color:#b34773;margin-bottom:14px}
+
+.letter{
+  background:#fff7fb;
+  border:1px dashed #ffb3d1;
+  border-radius:16px;
+  padding:14px;
+  margin:12px 0;
+  color:#7a2a4b;
+  line-height:1.5;
+  display:none;
+  animation:fade .6s ease;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1}
+}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  margin-top:10px;
+  position:relative;
+  height:56px;
+}
+
+button{
+  border:none;
+  border-radius:999px;
+  padding:14px 22px;
+  font-size:1rem;
+  cursor:pointer;
+  box-shadow:0 10px 20px rgba(0,0,0,.12);
+  position:absolute;
+}
+
+#yesBtn{
+  background:linear-gradient(135deg,var(--pink),var(--rose));
+  color:#fff;
+  left:50%;
+  transform:translateX(-110%);
+}
+
+#noBtn{
+  background:#fff;
+  color:#b34773;
+  border:2px solid var(--soft);
+  right:50%;
+  transform:translateX(110%);
+}
+
+.result{
+  display:none;
+  margin-top:14px;
+}
+
+.reasons{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:14px;
+}
+
+.reason{
+  background:#fff;
+  border-radius:14px;
+  padding:10px;
+  font-size:.85rem;
+  color:#7a2a4b;
+  box-shadow:0 6px 14px rgba(255,61,129,.18);
+  animation:fade .6s ease;
+}
+
+.promise{
+  margin-top:16px;
+  font-weight:600;
+  color:var(--rose);
+  display:none;
+  animation:fade .6s ease;
+}
+
+.hearts{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+
+.heart{
+  position:absolute;
+  animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(-120vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="card">
+  <h1>Hey Love 💕</h1>
+  <div class="subtitle">I made something special for you</div>
+
+  <div class="letter" id="l1">
+    From the very first smile, something felt different… softer.
+  </div>
+
+  <div class="letter" id="l2">
+    You somehow turn ordinary moments into memories I want to keep forever.
+  </div>
+
+  <div class="letter" id="l3">
+    So today, with a slightly nervous heart, I ask you again…  
+    <b>Will you be my Valentine? 💌</b>
+  </div>
+
+  <div class="buttons" id="buttons">
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 🙈</button>
+  </div>
+
+  <div class="result" id="result">
+    <h2 style="color:#ff3d81;margin:6px 0">You said YES ❤️</h2>
+    <p style="color:#7a2a4b">Here’s why you mean so much to me…</p>
+
+    <div class="reasons">
+      <div class="reason">✨ Your smile fixes bad days</div>
+      <div class="reason">💬 Talking to you feels easy</div>
+      <div class="reason">🌙 You feel like comfort</div>
+      <div class="reason">💗 You feel like home</div>
+    </div>
+
+    <div class="promise" id="promise">
+      I promise to choose you, care for you,  
+      and smile a little wider because of you 💞
+    </div>
+  </div>
+</div>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2023/02/14/audio_4c33e1f63c.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const noBtn=document.getElementById('noBtn');
+const buttons=document.getElementById('buttons');
+
+noBtn.addEventListener('mouseenter',()=>{
+  const a=buttons.getBoundingClientRect();
+  noBtn.style.left=Math.random()*(a.width-80)+'px';
+  noBtn.style.top=Math.random()*(a.height-40)+'px';
+});
+
+const yesBtn=document.getElementById('yesBtn');
+const result=document.getElementById('result');
+const letters=[l1,l2,l3];
+const music=document.getElementById('music');
+
+letters.forEach((l,i)=>setTimeout(()=>l.style.display='block',i*900));
+
+yesBtn.addEventListener('click',()=>{
+  result.style.display='block';
+  document.getElementById('promise').style.display='block';
+  music.play();
+  spawnHearts(40);
+});
+
+const hearts=document.getElementById('hearts');
+function spawnHearts(n){
+  for(let i=0;i<n;i++){
+    const h=document.createElement('div');
+    h.className='heart';
+    h.textContent=['💗','💖','💕','💘'][Math.floor(Math.random()*4)];
+    h.style.left=Math.random()*100+'vw';
+    h.style.bottom='-10px';
+    h.style.fontSize=(14+Math.random()*20)+'px';
+    h.style.animationDuration=(4+Math.random()*3)+'s';
+    hearts.appendChild(h);
+    setTimeout(()=>h.remove(),7000);
+  }
+}
+setInterval(()=>spawnHearts(3),2000);
+</script>
+
+</body>
+</html>
